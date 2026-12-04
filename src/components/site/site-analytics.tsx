@@ -1,6 +1,6 @@
 "use client";
 
-// Vercel Web Analytics (page views; no cookies, so no consent banner) plus enquiry-click counting.
+// Vercel Web Analytics (page views; no cookies, so no consent banner), Speed Insights, plus enquiry-click counting.
 // One document-level listener counts every WhatsApp / call / email link and every [data-track] element, so buttons
 // don't need their own tracking code. Events go out as "WhatsApp click", "Call click", etc. with the page path and
 // the button's text, which shows which button on which page brings enquiries.
@@ -8,6 +8,7 @@
 // Turn on Web Analytics in the Vercel project dashboard for data to start arriving.
 import { useEffect } from "react";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { track } from "@vercel/analytics";
 
 function eventFor(el: Element): string | null {
@@ -35,7 +36,13 @@ export function SiteAnalytics() {
     return () => document.removeEventListener("click", onClick, { capture: true });
   }, []);
 
-  return <Analytics />;
+  return (
+    <>
+      <Analytics />
+      {/* Real-visitor Core Web Vitals (LCP, INP, CLS) per page — turn on Speed Insights in the Vercel dashboard */}
+      <SpeedInsights />
+    </>
+  );
 }
 
 /** For form successes, which aren't clicks: e.g. trackLead("Brochure requested", { course }). */

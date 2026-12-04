@@ -9,6 +9,7 @@ import {
   IconBrandWhatsapp,
   IconBriefcase,
   IconBuildingStore,
+  IconCircleCheckFilled,
   IconDeviceLaptop,
   IconFileText,
   IconMapPin,
@@ -110,16 +111,10 @@ const principles: { title: string; text: ReactNode; icon: Icon }[] = [
     title: "AI where it actually helps",
     text: (
       <>
-        Two full AI courses —{" "}
+        Two full AI courses,{" "}
         <Link href="/courses/generative-ai" className="font-bold underline">Generative AI</Link> and{" "}
-        <Link href="/courses/ai-ml-robotics" className="font-bold underline">AI & Machine Learning with Robotics</Link> — plus the AI tools used at work in{" "}
-        {aiCourses.map((c, i) => (
-          <span key={c.slug}>
-            <Link href={`/courses/${c.slug}`} className="underline">{c.shortTitle ?? c.title}</Link>
-            {i < aiCourses.length - 2 ? ", " : i === aiCourses.length - 2 ? " and " : ""}
-          </span>
-        ))}
-        .
+        <Link href="/courses/ai-ml-robotics" className="font-bold underline">AI & Machine Learning with Robotics</Link>. Most
+        of our other courses also teach the AI tools used in that field.
       </>
     ),
     icon: IconBrain,
@@ -138,6 +133,45 @@ const principles: { title: string; text: ReactNode; icon: Icon }[] = [
     title: "Skills you can show",
     text: "Finish with projects for your portfolio and a clear line of skills for your resume — or put them straight to work in your own business.",
     icon: IconTarget,
+  },
+];
+
+const facts: { title: string; icon: Icon; bg: string; items: ReactNode[]; footer?: ReactNode }[] = [
+  {
+    title: "How you learn",
+    icon: IconDeviceLaptop,
+    bg: "bg-aqua-200",
+    items: [
+      "At a computer in our own lab, not from notes on a board",
+      "A hands-on practical at the end of every module",
+      "A trainer beside you while you work",
+      "A free demo class before you decide",
+    ],
+    footer: <Link href="/how-it-works" className={textLink}>How joining works</Link>,
+  },
+  {
+    title: "What you'll build",
+    icon: IconRocket,
+    bg: "bg-brand-200",
+    items: [
+      "An MIS dashboard in Excel",
+      "A full set of books with GST in Tally Prime",
+      "A desktop app in Python",
+      "A live web app with login",
+      "A reel you edited yourself",
+    ],
+    footer: <Link href="/courses" className={textLink}>See every course</Link>,
+  },
+  {
+    title: "Where to find us",
+    icon: IconMapPin,
+    bg: "bg-spark-200",
+    items: [
+      contact.address,
+      `Easy to reach from ${reach.nearby.slice(0, -1).join(", ")} and ${reach.nearby.at(-1)}`,
+      ...(contact.hours ? [contact.hours] : []),
+    ],
+    footer: <Link href={`/locations/${reach.lab.slug}`} className={textLink}>Plan your visit</Link>,
   },
 ];
 
@@ -177,36 +211,51 @@ export default function AboutPage() {
           </div>
         </PageHeader>
 
-        {/* ---------- Who we are ---------- */}
-        <Section aria-labelledby="who" inner="grid gap-12 lg:grid-cols-[1fr_24rem] lg:gap-16">
-          <div className="min-w-0">
-            <SectionHeader id="who" tag="Who we are" tone="orange" title="Learn. Build. Get hired." />
-            <div className="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed text-ink-800">
-              <p>
-                {brand.name} is a job-oriented computer training institute in Mahavir Nagar, {area}, {city}. We teach
-                practical computer courses to school and college students, freshers, working professionals, business
-                owners and children aged 5 to 10 — from a child&apos;s first computer class all the way to Generative AI,
-                machine learning and full stack web development.
-              </p>
-              <p>
-                Every course is built around doing. You learn at a computer, work through a hands-on practical in each
-                module and finish with projects you can show: an MIS dashboard in Excel, a full set of books with GST in
-                Tally Prime, a desktop app in Python, a live web app with login, or a reel you edited yourself.
-              </p>
-              <p>
-                Classes are held at our own lab at {contact.address}, easy to reach from {reach.nearby.slice(0, -1).join(", ")}{" "}
-                and {reach.nearby.at(-1)}.{" "}
-                <Link href={`/locations/${reach.lab.slug}`} className={textLink}>Plan your visit</Link>
-              </p>
+        {/* ---------- Who we are: short lead, then scannable fact cards (same facts, easier to read) ---------- */}
+        <Section aria-labelledby="who">
+          <div className="grid gap-10 lg:grid-cols-[1fr_24rem] lg:items-start lg:gap-16">
+            <div className="min-w-0">
+              <SectionHeader id="who" tag="Who we are" tone="orange" title="Learn. Build. Get hired." />
+              <div className="mt-8 max-w-2xl space-y-4 text-lg leading-relaxed text-ink-800 md:text-xl">
+                <p>
+                  {brand.name} is a job-oriented computer training institute in Mahavir Nagar, {area}, {city}. We teach
+                  practical courses, from a child&apos;s first computer class all the way to Generative AI, machine
+                  learning and full stack web development.
+                </p>
+                <p className="text-base text-ink-700 md:text-lg">
+                  Our learners are school and college students, freshers, working professionals, business owners and
+                  children aged 5 to 10. Whatever the course, it is built around doing.
+                </p>
+              </div>
             </div>
+            <aside className="border-2 border-ink-900 bg-spark-300 p-6 shadow-hard-lg sm:p-7">
+              <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-ink-800">
+                <IconTarget className="size-4" aria-hidden />
+                Our vision
+              </p>
+              <p className="mt-3 font-display text-xl font-extrabold leading-snug text-ink-900 sm:text-2xl">{brand.vision}</p>
+            </aside>
           </div>
-          <aside className="self-start border-2 border-ink-900 bg-spark-300 p-7 shadow-hard-lg">
-            <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-ink-800">
-              <IconTarget className="size-4" aria-hidden />
-              Our vision
-            </p>
-            <p className="mt-3 font-display text-2xl font-extrabold leading-snug text-ink-900">{brand.vision}</p>
-          </aside>
+
+          <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {facts.map(({ title, icon: I, bg, items, footer }) => (
+              <li key={title} className="flex flex-col border-2 border-ink-900 bg-white shadow-hard">
+                <div className={cn("flex items-center gap-3 border-b-2 border-ink-900 px-5 py-4", bg)}>
+                  <I className="size-6 shrink-0 text-ink-900" aria-hidden />
+                  <h3 className="font-display text-xl font-extrabold leading-tight text-ink-900">{title}</h3>
+                </div>
+                <ul className="flex-1 space-y-3 p-5">
+                  {items.map((t, i) => (
+                    <li key={i} className="flex gap-3 leading-relaxed text-ink-800">
+                      <IconCircleCheckFilled className="mt-1 size-4 shrink-0 text-success" aria-hidden />
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+                {footer && <div className="border-t-2 border-ink-900 px-5 py-3.5">{footer}</div>}
+              </li>
+            ))}
+          </ul>
         </Section>
 
         {/* ---------- What we teach ---------- */}
@@ -276,6 +325,21 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
+          <div className="mt-8 flex flex-col gap-4 border-2 border-ink-900 bg-white p-5 shadow-hard sm:p-6 lg:flex-row lg:items-center lg:gap-6">
+            <p className="flex shrink-0 items-center gap-2 font-display text-lg font-extrabold text-ink-900">
+              <IconBrain className="size-5" aria-hidden />
+              AI tools are also taught in
+            </p>
+            <ul className="flex flex-wrap gap-2">
+              {aiCourses.map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/courses/${c.slug}`} className="inline-flex min-h-9 items-center border border-ink-900 bg-cream px-2.5 py-1 text-sm font-bold text-ink-900 hover:bg-spark-200">
+                    {c.shortTitle ?? c.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Section>
 
         {/* ---------- The lab ---------- */}
