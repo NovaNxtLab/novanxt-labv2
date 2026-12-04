@@ -1,6 +1,7 @@
 "use client";
 
-// Brochure gate: a button that opens a modal form (full name + email + mobile + course — all required).
+// Brochure form popup (full name + email + mobile + course — all required). Loaded on demand by BrochureButton
+// (brochure-dialog.tsx), so this code isn't part of any page's first download.
 // On submit the server action saves the lead to the Google Sheet and the Apps Script emails the PDFs.
 // No direct download: the success screen confirms the email and nudges towards a free demo class.
 // Details are remembered in this browser so a second request is quicker.
@@ -8,7 +9,6 @@ import { useActionState, useEffect, useId, useRef, useState, type ReactNode } fr
 import {
   IconBrandWhatsapp,
   IconCircleCheckFilled,
-  IconFileText,
   IconFileTypePdf,
   IconLoader2,
   IconLock,
@@ -19,8 +19,8 @@ import {
 import { requestBrochure, type BrochureState } from "@/app/actions/brochure";
 import { trackLead } from "@/components/site/site-analytics";
 import { btn } from "@/components/site/ui";
+import { input } from "@/components/site/form-styles";
 import { contact, courses, type Course } from "@/lib/brand";
-import { cn } from "@/lib/utils";
 
 const STORE = "nnl-lead";
 
@@ -33,26 +33,9 @@ function readSaved(): Saved {
   }
 }
 
-export function BrochureButton({ course, className, children }: { course?: Course; className?: string; children?: ReactNode }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button type="button" onClick={() => setOpen(true)} className={className} aria-haspopup="dialog" data-track="Brochure opened">
-        {children ?? (
-          <>
-            <IconFileText className="size-5" aria-hidden />
-            Get the brochure
-          </>
-        )}
-      </button>
-      {open && <BrochureDialog course={course} onClose={() => setOpen(false)} />}
-    </>
-  );
-}
-
 const inside = ["Course duration & modules", "Full module-by-module syllabus", "Projects you'll build", "Who the course is for"];
 
-function BrochureDialog({ course, onClose }: { course?: Course; onClose: () => void }) {
+export function BrochureDialog({ course, onClose }: { course?: Course; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [state, action, pending] = useActionState<BrochureState, FormData>(requestBrochure, { status: "idle" });
@@ -302,9 +285,3 @@ function Field({ label, hint, error, children }: { label: string; hint?: string;
     </label>
   );
 }
-
-export const input = (invalid: boolean) =>
-  cn(
-    "min-h-12 w-full border-2 bg-white px-3 text-base text-ink-900 outline-none transition placeholder:text-mist-400 focus:bg-aqua-50 focus:shadow-hard-sm",
-    invalid ? "border-danger" : "border-ink-900",
-  );

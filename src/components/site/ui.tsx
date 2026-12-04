@@ -32,7 +32,13 @@ export function Section({
   ...rest
 }: { tone?: Tone; inner?: string } & ComponentProps<"section">) {
   return (
-    <section className={cn(tones[tone], "scroll-mt-20 border-b-2 border-ink-900", className)} {...rest}>
+    // content-visibility: the browser skips style/layout for sections far off-screen until they scroll near, which
+    // was most of the main-thread time on long pages (/about) on phones. 900px is the placeholder height before
+    // a section is first laid out; `auto` then remembers its real size.
+    <section
+      className={cn(tones[tone], "scroll-mt-20 border-b-2 border-ink-900 [contain-intrinsic-size:auto_900px] [content-visibility:auto]", className)}
+      {...rest}
+    >
       <div className={cn(container, "py-16 md:py-24", inner)}>{children}</div>
     </section>
   );

@@ -5,7 +5,7 @@
 import { useActionState, useEffect, useState, type ReactNode } from "react";
 import { IconBrandWhatsapp, IconCircleCheckFilled, IconLoader2, IconLock, IconSend } from "@tabler/icons-react";
 import { sendEnquiry, type ContactState } from "@/app/actions/contact";
-import { input } from "@/components/site/brochure-dialog";
+import { input } from "@/components/site/form-styles";
 import { trackLead } from "@/components/site/site-analytics";
 import { btn } from "@/components/site/ui";
 import { contact, courses } from "@/lib/brand";

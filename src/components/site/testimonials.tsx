@@ -1,7 +1,7 @@
 // Reviews marquee: two rows of sticker review cards scrolling in opposite directions,
 // pausing on hover. Pure CSS animation (server component); stops for prefers-reduced-motion.
 // Data comes from src/lib/reviews.ts — the section hides itself when there are no reviews.
-import { IconBrandGoogleFilled, IconQuote, IconStarFilled } from "@tabler/icons-react";
+import { IconBrandGoogleFilled, IconQuote } from "@tabler/icons-react";
 import { Mark, Section, SectionHeader, btn } from "@/components/site/ui";
 import { contact } from "@/lib/brand";
 import { getReviews, googleReviewsUrl, type Review } from "@/lib/reviews";
@@ -10,12 +10,13 @@ import { cn } from "@/lib/utils";
 const cardBg = ["bg-white", "bg-spark-100", "bg-aqua-100", "bg-brand-100"];
 const avatarBg = ["bg-spark-300", "bg-aqua-300", "bg-brand-300", "bg-spark-200"];
 
+// Text stars rather than five SVG icons per card: with every card rendered twice for the loop, icons were
+// ~120 extra SVGs in the page (HTML + React payload) on the homepage and /about.
 function Stars({ n }: { n: number }) {
   return (
-    <span className="flex gap-0.5" aria-label={`${n} out of 5 stars`}>
-      {Array.from({ length: 5 }, (_, i) => (
-        <IconStarFilled key={i} className={cn("size-4", i < n ? "text-spark-500" : "text-mist-300")} aria-hidden />
-      ))}
+    <span role="img" className="text-lg leading-none tracking-[0.1em]" aria-label={`${n} out of 5 stars`}>
+      <span className="text-spark-500">{"★".repeat(n)}</span>
+      <span className="text-mist-300">{"★".repeat(5 - n)}</span>
     </span>
   );
 }
