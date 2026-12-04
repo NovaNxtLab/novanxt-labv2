@@ -8,12 +8,12 @@ import { useEffect, useState } from "react";
 import { IconChevronDown, IconMenu2, IconPhone, IconX } from "@tabler/icons-react";
 import { CourseIcon, courseHref } from "@/components/site/course-meta";
 import { btn, container } from "@/components/site/ui";
-import { brand, contact, courses } from "@/lib/brand";
+import { brand, contact, courseName, courses } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { name: "How it works", href: "/#how" },
-  { name: "About", href: "/#about" },
+  { name: "How it works", href: "/how-it-works" },
+  { name: "About", href: "/about" },
   { name: "Visit the lab", href: "/locations/kandivali-west" },
   { name: "Contact", href: "/contact" },
 ];
@@ -61,7 +61,7 @@ function CoursesMenu() {
                 className="flex items-center gap-3 px-3 py-2.5 text-sm font-bold text-ink-900 hover:bg-spark-200"
               >
                 <CourseIcon slug={c.slug} className="size-5 shrink-0" />
-                {c.title}
+                {courseName(c)}
               </Link>
             </li>
           ))}
@@ -139,7 +139,7 @@ export function SiteNavbar() {
                     className="flex min-h-12 items-center gap-3 px-3 text-[15px] font-bold text-ink-900 active:bg-spark-200"
                   >
                     <CourseIcon slug={c.slug} className="size-5 shrink-0" />
-                    {c.title}
+                    {courseName(c)}
                   </Link>
                 </li>
               ))}

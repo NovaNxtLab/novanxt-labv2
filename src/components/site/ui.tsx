@@ -234,7 +234,7 @@ export function CourseCard({ course: c, headingLevel = "h3" }: { course: Course;
             {c.title}
           </Link>
         </H>
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-700">{c.summary}</p>
+        <p className="mt-2 text-[15px] leading-relaxed text-ink-700">{c.summary}</p>
         <ul className="mt-auto flex flex-wrap gap-2 pt-5 text-xs font-bold text-ink-900">
           <li className="flex items-center gap-1.5 border border-ink-900 bg-cream px-2.5 py-1.5">
             <IconClock className="size-3.5" aria-hidden />

@@ -5,7 +5,7 @@ import { IconBrandWhatsapp, IconCircleCheckFilled, IconFileText, IconMapPin, Ico
 import { BrochureButton } from "@/components/site/brochure-dialog";
 import { HeroVisual } from "@/components/site/hero-visual";
 import { Mark, Tag, btn, container, h1Class } from "@/components/site/ui";
-import { contact, courses, reach } from "@/lib/brand";
+import { contact, courseName, courses, reach } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 export function Hero() {
@@ -22,8 +22,8 @@ export function Hero() {
               Learn tech by <Mark>building</Mark> real things.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-700">
-              AI, Python, Excel, Tally, web development, design and kids&apos; coding — taught hands-on at our lab, with AI
-              tools in every course.
+              AI, Python, Excel, Tally, web development, design and kids&apos; computer courses — taught hands-on at our
+              Kandivali West lab.
             </p>
 
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
@@ -38,12 +38,12 @@ export function Hero() {
               </a>
               <BrochureButton className={btn({ variant: "secondary" })}>
                 <IconFileText className="size-5" aria-hidden />
-                Get fees &amp; syllabus
+                Get the syllabus
               </BrochureButton>
             </div>
 
             <ul className="mt-8 flex flex-col gap-2 text-sm font-bold text-ink-800 sm:flex-row sm:flex-wrap sm:gap-x-6">
-              {["Free demo before you join", "AI in every course", "90% hands-on"].map((f) => (
+              {["Free demo before you join", "Courses for kids to professionals", "Lab in Kandivali West"].map((f) => (
                 <li key={f} className="flex items-center gap-2">
                   <IconCircleCheckFilled className="size-5 text-success" aria-hidden />
                   {f}
@@ -70,7 +70,7 @@ export function Hero() {
             <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0">
               {courses.map((c) => (
                 <li key={c.slug} className="flex items-center whitespace-nowrap px-5 font-display text-lg font-extrabold text-ink-900">
-                  {c.title}
+                  {courseName(c)}
                   <span aria-hidden className="pl-10 text-ink-900">✦</span>
                 </li>
               ))}

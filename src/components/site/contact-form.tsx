@@ -6,6 +6,7 @@ import { useActionState, useEffect, useState, type ReactNode } from "react";
 import { IconBrandWhatsapp, IconCircleCheckFilled, IconLoader2, IconLock, IconSend } from "@tabler/icons-react";
 import { sendEnquiry, type ContactState } from "@/app/actions/contact";
 import { input } from "@/components/site/brochure-dialog";
+import { trackLead } from "@/components/site/site-analytics";
 import { btn } from "@/components/site/ui";
 import { contact, courses } from "@/lib/brand";
 
@@ -19,6 +20,10 @@ export function ContactForm() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reads browser-only values once on mount
     setCtx({ page: window.location.pathname, utm });
   }, []);
+
+  useEffect(() => {
+    if (state.status === "ok" && state.name) trackLead("Enquiry form sent");
+  }, [state]);
 
   if (state.status === "ok") {
     return (

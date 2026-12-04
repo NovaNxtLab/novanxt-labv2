@@ -10,16 +10,22 @@ import { cn } from "@/lib/utils";
 export const audiences = [
   { id: "all", label: "Everyone", note: "", slugs: courses.map((c) => c.slug) },
   {
+    id: "new",
+    label: "New to computers",
+    note: "Any age — start from switching on the computer.",
+    slugs: ["office-automation-with-ai", "graphic-design-video-editing"],
+  },
+  {
     id: "student",
     label: "Student",
     note: "After 10th, 12th or graduation — start a tech skill from zero.",
-    slugs: ["python-with-ai", "ai-ml-generative-ai", "full-stack-web-development", "core-java", "office-automation-with-ai"],
+    slugs: ["python-with-ai", "generative-ai", "ai-ml-robotics", "full-stack-web-development", "core-java", "office-automation-with-ai"],
   },
   {
     id: "working",
     label: "Working professional",
     note: "Work faster with Excel, automation and AI tools.",
-    slugs: ["advanced-excel-with-ai", "python-with-ai", "office-automation-with-ai", "ai-ml-generative-ai"],
+    slugs: ["advanced-excel-with-ai", "generative-ai", "python-with-ai", "office-automation-with-ai"],
   },
   {
     id: "business",
@@ -31,13 +37,13 @@ export const audiences = [
     id: "creator",
     label: "Creator",
     note: "Design posts, edit reels and build a brand.",
-    slugs: ["graphic-design-video-editing", "full-stack-web-development"],
+    slugs: ["graphic-design-video-editing", "graphic-design-video-editing-advanced", "generative-ai"],
   },
   {
     id: "kids",
     label: "Parent of a child (5–10)",
     note: "Screen time that builds logic and creativity.",
-    slugs: ["kids-coding-and-ai"],
+    slugs: ["kids-computer-course"],
   },
 ] as const;
 

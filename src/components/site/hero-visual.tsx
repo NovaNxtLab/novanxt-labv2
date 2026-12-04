@@ -88,7 +88,7 @@ const cards: { id: string; spread: string; body: ReactNode }[] = [
           <IconTrophy className="size-4" />
           Your progress
         </p>
-        <p className="mt-2 font-display text-lg font-extrabold leading-tight">Python + AI · Module 5 of 8</p>
+        <p className="mt-2 font-display text-lg font-extrabold leading-tight">Python Programming · Module 5 of 6</p>
         <div className="mt-3 flex gap-1">
           {Array.from({ length: 8 }, (_, i) => (
             <span key={i} className={cn("h-3 flex-1 border-2 border-ink-900", i < 5 ? "bg-spark-400" : "bg-white")} />

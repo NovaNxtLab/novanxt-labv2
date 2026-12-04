@@ -53,7 +53,7 @@ function ReviewCard({ r, i }: { r: Review; i: number }) {
 /** One endless row: the list is repeated until it's wide enough, then doubled for a seamless loop. */
 function Row({ items, reverse, offset }: { items: Review[]; reverse?: boolean; offset: number }) {
   const fill: Review[] = [];
-  while (fill.length < 8) fill.push(...items);
+  while (fill.length < 6) fill.push(...items);
   return (
     <div className="flex overflow-hidden py-3 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
       <div
@@ -78,9 +78,12 @@ export function Testimonials() {
 
   const rated = list.filter((r) => r.rating);
   const avg = rated.length ? (rated.reduce((s, r) => s + (r.rating ?? 0), 0) / rated.length).toFixed(1) : null;
-  // alternate reviews between the rows so long and short ones mix
-  const rowA = list.filter((_, i) => i % 2 === 0);
-  const rowB = list.length > 1 ? list.filter((_, i) => i % 2 === 1) : list;
+  // Alternate reviews between the rows so long and short ones mix. Each row is rendered twice for the
+  // seamless loop, so cap it at 6 cards (still wider than a 1920px screen): all 25 reviews meant 50 cards
+  // and ~100 KB of HTML, which slowed first paint on phones. "See us on Google" links to the rest.
+  const shown = list.slice(0, 12);
+  const rowA = shown.filter((_, i) => i % 2 === 0);
+  const rowB = shown.length > 1 ? shown.filter((_, i) => i % 2 === 1) : shown;
 
   return (
     <Section tone="orange" aria-labelledby="reviews-title" inner="px-0 sm:px-0 lg:px-0">

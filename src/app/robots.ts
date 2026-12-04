@@ -6,8 +6,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // /design-system is an internal style reference; /_next holds build files, not pages.
-      disallow: ["/design-system", "/_next/"],
+      // /design-system is an internal style reference. /_next must stay crawlable: Google needs the CSS, JS and
+      // optimised images under it to render pages and index images.
+      disallow: ["/design-system"],
     },
     sitemap: abs("/sitemap.xml"),
     host: siteUrl,

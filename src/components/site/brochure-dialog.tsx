@@ -17,6 +17,7 @@ import {
   IconX,
 } from "@tabler/icons-react";
 import { requestBrochure, type BrochureState } from "@/app/actions/brochure";
+import { trackLead } from "@/components/site/site-analytics";
 import { btn } from "@/components/site/ui";
 import { contact, courses, type Course } from "@/lib/brand";
 import { cn } from "@/lib/utils";
@@ -36,7 +37,7 @@ export function BrochureButton({ course, className, children }: { course?: Cours
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className={className} aria-haspopup="dialog">
+      <button type="button" onClick={() => setOpen(true)} className={className} aria-haspopup="dialog" data-track="Brochure opened">
         {children ?? (
           <>
             <IconFileText className="size-5" aria-hidden />
@@ -49,7 +50,7 @@ export function BrochureButton({ course, className, children }: { course?: Cours
   );
 }
 
-const inside = ["Course fees & duration", "Full module-by-module syllabus", "Projects you'll build", "Batch options"];
+const inside = ["Course duration & modules", "Full module-by-module syllabus", "Projects you'll build", "Who the course is for"];
 
 function BrochureDialog({ course, onClose }: { course?: Course; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -68,6 +69,11 @@ function BrochureDialog({ course, onClose }: { course?: Course; onClose: () => v
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reads browser-only values once on open
     setCtx({ page: window.location.pathname, utm });
   }, []);
+
+  useEffect(() => {
+    // count real requests only (the honeypot answer comes back with an empty name)
+    if (state.status === "ok" && state.name) trackLead("Brochure requested", { course: state.title || null });
+  }, [state]);
 
   const values = state.status === "error" ? state.values : saved;
   const errors = state.status === "error" ? state.errors : {};
@@ -164,8 +170,10 @@ function BrochureDialog({ course, onClose }: { course?: Course; onClose: () => v
               <input type="hidden" name="brochure" value={course.slug} />
             ) : (
               <Field label="Course" error={errors.brochure}>
-                <select name="brochure" defaultValue={values.brochure ?? "general"} className={input(!!errors.brochure)}>
-                  <option value="general">All courses (full catalogue)</option>
+                <select name="brochure" required defaultValue={values.brochure ?? ""} className={input(!!errors.brochure)}>
+                  <option value="" disabled>
+                    Choose a course
+                  </option>
                   {courses.map((c) => (
                     <option key={c.slug} value={c.slug}>
                       {c.title}
@@ -196,7 +204,7 @@ function BrochureDialog({ course, onClose }: { course?: Course; onClose: () => v
 }
 
 const nextSteps = [
-  { t: "Read it", d: "Fees, syllabus and projects — all in the PDF." },
+  { t: "Read it", d: "Syllabus, projects and duration — all in the PDF." },
   { t: "Try a free demo class", d: "See the lab and meet your trainer before you decide." },
   { t: "Pick your batch", d: "Weekday or weekend — whatever fits you." },
 ];

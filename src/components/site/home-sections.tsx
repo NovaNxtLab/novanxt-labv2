@@ -5,6 +5,7 @@ import {
   IconBrain,
   IconBrandWhatsapp,
   IconChevronDown,
+  IconClock,
   IconDeviceLaptop,
   IconFileText,
   IconMapPin,
@@ -13,8 +14,10 @@ import {
   IconRocket,
   type Icon,
 } from "@tabler/icons-react";
+import Link from "next/link";
 import { BrochureButton } from "@/components/site/brochure-dialog";
 import { CourseFinder } from "@/components/site/course-finder";
+import { CoursePicker } from "@/components/site/course-picker";
 import { LabCarousel } from "@/components/site/lab-carousel";
 import { ButtonLink, Mark, Section, SectionHeader, Tag, btn, container, textLink } from "@/components/site/ui";
 import { brand, contact, courses, reach } from "@/lib/brand";
@@ -23,8 +26,8 @@ import { cn } from "@/lib/utils";
 /* ---------- 1. Why us — four colour blocks ---------- */
 
 const highlights: { title: string; text: string; icon: Icon; bg: string }[] = [
-  { title: "90% hands-on", text: "You spend class time on a computer — not copying notes off a board.", icon: IconDeviceLaptop, bg: "bg-spark-300" },
-  { title: "AI in every course", text: "Learn the AI tools that make the work faster, from Python to Tally.", icon: IconBrain, bg: "bg-aqua-200" },
+  { title: "Practical classes", text: "You spend class time on a computer — not copying notes off a board.", icon: IconDeviceLaptop, bg: "bg-spark-300" },
+  { title: "AI where it helps", text: "Two full AI courses, plus the AI tools used at work in Excel, Python, Java, web and design.", icon: IconBrain, bg: "bg-aqua-200" },
   { title: "Build real projects", text: "Finish with apps, dashboards and designs you made yourself.", icon: IconRocket, bg: "bg-brand-200" },
   { title: "Try before you join", text: "A free demo class at the lab, so you know exactly what you're signing up for.", icon: IconPresentation, bg: "bg-white" },
 ];
@@ -40,7 +43,7 @@ export function Highlights() {
               <I className="size-7 text-ink-900" aria-hidden />
             </span>
             <h3 className="mt-8 font-display text-2xl font-extrabold leading-tight text-ink-900">{title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-800">{text}</p>
+            <p className="mt-2 text-base leading-relaxed text-ink-800">{text}</p>
           </li>
         ))}
       </ul>
@@ -67,6 +70,9 @@ export function CoursesSection() {
         }
       />
       <div className="mt-12">
+        <CoursePicker />
+      </div>
+      <div className="mt-12">
         <CourseFinder />
       </div>
     </Section>
@@ -79,7 +85,7 @@ const steps = [
   { title: "Say hi on WhatsApp", text: "Tell us what you want to learn. We'll suggest a course and a demo slot." },
   { title: "Try a free class", text: "Visit the lab, meet your trainer and sit in on a real session." },
   { title: "Learn by building", text: "Join a weekday or weekend batch and make something every week." },
-  { title: "Show your work", text: "Leave with a certificate and a portfolio of projects you built." },
+  { title: "Show your work", text: "Leave with projects you made yourself, ready to show at an interview, to clients or to family." },
 ];
 const stepBg = ["bg-spark-300", "bg-aqua-200", "bg-brand-200", "bg-white"];
 
@@ -94,15 +100,18 @@ export function HowItWorks() {
               {i + 1}
             </span>
             <h3 className="mt-6 font-display text-xl font-extrabold text-ink-900">{s.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-700">{s.text}</p>
+            <p className="mt-2 text-base leading-relaxed text-ink-700">{s.text}</p>
           </li>
         ))}
       </ol>
-      <div className="mt-12 text-center">
+      <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-8">
         <a href={contact.whatsappHref("Hi NovaNxt Lab, I'd like to book a free demo class.")} target="_blank" rel="noopener noreferrer" className={btn()}>
           <IconBrandWhatsapp className="size-5" aria-hidden />
           Start with step 1
         </a>
+        <Link href="/how-it-works" className={textLink}>
+          See the full process
+        </Link>
       </div>
     </Section>
   );
@@ -138,15 +147,21 @@ export function LabSection() {
             <IconPhone className="size-5 shrink-0 text-spark-600" aria-hidden />
             <a href={contact.phoneHref} className="font-bold text-ink-900 hover:underline">{contact.phone}</a>
           </li>
+          {contact.hours && (
+            <li className="flex items-center gap-3 border-2 border-ink-900 bg-white p-4">
+              <IconClock className="size-5 shrink-0 text-spark-600" aria-hidden />
+              <span className="font-bold text-ink-900">{contact.hours}</span>
+            </li>
+          )}
         </ul>
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
           <ButtonLink href={`/locations/${reach.lab.slug}`} variant="secondary">
             Plan your visit
             <IconArrowRight className="size-5" aria-hidden />
           </ButtonLink>
-          <a href={contact.mapsHref} target="_blank" rel="noopener noreferrer" className={textLink}>
-            Get directions
-          </a>
+          <Link href="/about" className={textLink}>
+            About {brand.name}
+          </Link>
         </div>
       </div>
 
@@ -161,7 +176,7 @@ export function LabSection() {
 export const faqs: { q: string; a: string }[] = [
   {
     q: "Do I need any computer or coding experience to join?",
-    a: "No. Most courses start from the basics — Office Automation, Python, Excel, Tally, Web Development and Kids Coding are all beginner-friendly. The AI + ML course is easier if you know some Python, and our counsellor will suggest the right starting point.",
+    a: "No. Most courses start from the basics — the Basic Computer Course, Python Programming, Tally, Full Stack Web Development, Generative AI and the Computer Course for Kids are all beginner-friendly. Advanced Excel and Advanced Graphic Design & Video Editing expect the basics, AI & Machine Learning with Robotics is easier if you know some Python, and our counsellor will suggest the right starting point.",
   },
   {
     q: "Can I attend a class before I enrol?",
@@ -169,19 +184,15 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "What are the fees and batch timings?",
-    a: "Fees depend on the course and batch type. We run weekday and weekend batches — get the brochure by email, or message us on WhatsApp and we'll share the current fees, timings and payment options.",
+    a: "The lab is open from 9 AM to 9 PM, with weekday and weekend batches. Fees depend on the course. Just reach out — call, WhatsApp or visit the lab — and we'll share the current fees, batch times and payment options.",
   },
   {
     q: "Where are classes held? Do you teach online?",
     a: `Classes are held at our lab: ${contact.address}. It's easy to reach from ${reach.nearby.slice(0, 4).join(", ")}. Live online batches are coming soon — message us to be told when they open.`,
   },
   {
-    q: "Will I get a certificate?",
-    a: "Yes. You receive a NovaNxt Lab course-completion certificate after finishing the course and its projects. Kids earn a certificate for each level they complete.",
-  },
-  {
-    q: "Is AI really part of every course?",
-    a: "Yes. Alongside the core skill, each course teaches the AI tools that make that work faster — AI coding assistants for programmers, AI in Excel for analysts, AI creative tools for designers, and kid-safe AI for young learners.",
+    q: "Which courses include AI?",
+    a: "Generative AI and AI & Machine Learning with Robotics are full AI courses. Advanced Excel (Copilot), Python Programming, Java Programming, Full Stack Web Development, the Basic Computer Course, Advanced Graphic Design & Video Editing and the Computer Course for Kids also teach the AI tools used in that work.",
   },
 ];
 
@@ -229,7 +240,7 @@ export function Faq({ schema = true }: { schema?: boolean }) {
 
 export function CtaBand({
   title = "Not sure where to start?",
-  text = "Come for a free demo class, or get the brochure with fees and the full syllabus.",
+  text = "Come for a free demo class, or get the brochure with the full syllabus. For fees and batch timings, just reach out.",
   className,
 }: {
   title?: string;

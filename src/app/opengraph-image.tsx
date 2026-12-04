@@ -8,7 +8,7 @@ export default function Image() {
   return ogCard({
     eyebrow: "Computer courses",
     title: "Learn tech by building real things.",
-    sub: "AI, Python, Web Development, Excel, Tally, Design & Kids Coding — 90% hands-on, AI in every course.",
+    sub: "AI, Python, Web Development, Excel, Tally, Design & Kids Computer courses — free demo class.",
     chips: ["AI + ML", "Python", "Full Stack", "Excel", "Tally", "Kids"],
   });
 }

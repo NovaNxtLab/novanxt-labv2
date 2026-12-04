@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteNavbar } from "@/components/site/site-navbar";
 import { CourseDetail } from "@/components/site/course-detail";
-import { courses, seo } from "@/lib/brand";
+import { brand, courseHeadline, courses, seo, type Course } from "@/lib/brand";
 import { courseKeywords, fitDescription, pageMetadata } from "@/lib/seo";
 
 // Every course is prerendered at build time (Cache Components requires at least one param here).
@@ -18,11 +18,19 @@ export const instant = false;
 
 const find = (slug: string) => courses.find((c) => c.slug === slug);
 
+/** Longest search title that fits Google's ~65-character display, trying the full name and location first. */
+function courseTitle(c: Course) {
+  const names = [courseHeadline(c), ...(c.shortTitle ? [courseHeadline({ ...c, title: c.shortTitle })] : [])];
+  const candidates = [" in Kandivali West", " in Kandivali"].flatMap((where) => names.map((n) => `${n}${where} | ${brand.name}`));
+  return candidates.find((t) => t.length <= 65) ?? `${names.at(-1)} | ${brand.name}`;
+}
+
 export async function generateMetadata({ params }: PageProps<"/courses/[slug]">): Promise<Metadata> {
   const course = find((await params).slug);
   if (!course) return {};
   return pageMetadata({
-    title: `${course.title} Course in Kandivali West`,
+    title: courseTitle(course),
+    absoluteTitle: true,
     description: fitDescription(course.summary, " Classes in Kandivali West, Mumbai. Free demo."),
     path: `/courses/${course.slug}`,
     keywords: [...(courseKeywords[course.slug] ?? []), ...seo.primaryKeywords.slice(0, 3)],

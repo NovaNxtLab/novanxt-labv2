@@ -50,7 +50,7 @@ export default function KandivaliWestPage() {
           crumbs={[{ label: "Home", href: "/" }, { label: area }]}
           tag={<Tag tone="white">Our lab · {city}</Tag>}
           title={`Computer classes in ${area}, ${city}`}
-          intro={`Learn by building at our ${area} lab — hands-on batches in AI, Python, web development, Excel, Tally, design and kids coding. Students join us from ${reach.nearby.join(", ")} and across Mumbai.`}
+          intro={`Learn by building at our ${area} lab — hands-on batches in AI, Python, web development, Excel, Tally, design and kids computer courses. Students join us from ${reach.nearby.join(", ")} and across Mumbai.`}
         >
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             <a

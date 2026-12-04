@@ -11,7 +11,7 @@ import {
   IconPhone,
 } from "@tabler/icons-react";
 import { container } from "@/components/site/ui";
-import { brand, contact, courses, reach } from "@/lib/brand";
+import { brand, contact, courseName, courses, reach } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 const heading = "font-display text-lg font-extrabold text-ink-900";
@@ -28,7 +28,7 @@ export function SiteFooter() {
             <Image src={brand.logos.wordmarkLinear} alt={brand.name} width={407} height={68} className="h-6 w-auto" />
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-ink-700">
-            Hands-on computer courses with AI built in — at our {reach.lab.area} lab, for learners across {reach.lab.city}.
+            Hands-on computer courses at our {reach.lab.area} lab, for learners across {reach.lab.city}.
           </p>
           <p className="mt-6 text-xs font-extrabold uppercase tracking-wider text-ink-600">Follow us</p>
           <div className="mt-3 flex flex-wrap gap-3">
@@ -59,7 +59,7 @@ export function SiteFooter() {
           <ul className="mt-3 grid sm:grid-cols-2 sm:gap-x-6 md:grid-cols-1">
             {courses.map((c) => (
               <li key={c.slug}>
-                <Link href={`/courses/${c.slug}`} className={link}>{c.title}</Link>
+                <Link href={`/courses/${c.slug}`} className={link}>{courseName(c)}</Link>
               </li>
             ))}
           </ul>
@@ -69,8 +69,8 @@ export function SiteFooter() {
           <p className={heading}>Institute</p>
           <ul className="mt-3">
             <li><Link href="/courses" className={link}>All courses</Link></li>
-            <li><Link href="/#how" className={link}>How it works</Link></li>
-            <li><Link href="/#about" className={link}>About us</Link></li>
+            <li><Link href="/how-it-works" className={link}>How it works</Link></li>
+            <li><Link href="/about" className={link}>About us</Link></li>
             <li><Link href={`/locations/${reach.lab.slug}`} className={link}>Visit the lab</Link></li>
             <li><Link href="/contact" className={link}>Contact us</Link></li>
           </ul>

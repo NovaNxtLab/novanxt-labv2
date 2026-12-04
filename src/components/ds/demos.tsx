@@ -232,7 +232,7 @@ export function JourneyDemo() {
     return () => ctx.revert();
   }, []);
   const steps = [
-    { t: "Learn", d: "Concepts with AI-assisted, 90% practical labs", c: "bg-spark-500" },
+    { t: "Learn", d: "Concepts with practical, AI-assisted labs", c: "bg-spark-500" },
     { t: "Build", d: "Real projects & capstones for your portfolio", c: "bg-ink-500" },
     { t: "Get Hired", d: "Interview prep, resume & placement support", c: "bg-brand-500" },
   ];

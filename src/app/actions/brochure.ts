@@ -31,7 +31,7 @@ export async function requestBrochure(_prev: BrochureState, fd: FormData): Promi
   if (Object.keys(errors).length) return { status: "error", errors, values: input };
 
   const course = courses.find((c) => c.slug === input.brochure);
-  const title = course ? course.title : "All courses";
+  const title = course?.title ?? input.brochure;
   const firstName = clean.name.split(" ")[0];
 
   const { attachments, files, missing } = await loadBrochures(input.brochure);

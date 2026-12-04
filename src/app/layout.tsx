@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Plus_Jakarta_Sans, JetBrains_Mono, Instrument_Seri
 import { brand, seo } from "@/lib/brand";
 import { ldHtml, organizationLd, siteKeywords, siteUrl, websiteLd } from "@/lib/seo";
 import { SiteFooter } from "@/components/site/site-footer";
+import { SiteAnalytics } from "@/components/site/site-analytics";
 import "./globals.css";
 
 // Headings: Bricolage Grotesque — chunky, characterful, popular with student-facing brands.
@@ -17,16 +18,20 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
 });
 
+// Serif and mono are accents (one italic word in the course grid, decorative code cards), never in the
+// first screen's text, so they aren't preloaded: only the heading and body fonts compete with the hero.
 const instrument = Instrument_Serif({
   variable: "--font-instrument",
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
+  style: "italic",
+  preload: false,
 });
 
 const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -87,6 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <SiteFooter />
         </div>
+        <SiteAnalytics />
       </body>
     </html>
   );

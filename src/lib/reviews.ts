@@ -73,8 +73,8 @@ export const reviews: Review[] = [
   { author: "Rupa Kherwal", text: "Very nice experience", source: "google" },
 ];
 
-/** Google Business Profile reviews link ("See us on Google"). TODO: paste the profile's review URL. */
-export const googleReviewsUrl: string | null = null;
+/** Google Business Profile reviews link ("See us on Google"): opens the reviews panel of the business listing. */
+export const googleReviewsUrl: string | null = "https://www.google.com/search?q=novanxtlabs#lrd=0x3be7b7005552f9e5:0x67cbf1861f7ce564,1,,,,";
 
 export function getReviews(): Review[] {
   return reviews;

@@ -9,7 +9,7 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.novanxt
 export const abs = (path = "/") => `${siteUrl}${path === "/" ? "" : path}`;
 
 /** Bump when content changes meaningfully — feeds sitemap <lastmod>. (Fixed date: no Date() at build.) */
-export const contentUpdated = "2026-11-19";
+export const contentUpdated = "2026-12-04";
 
 export const orgId = `${siteUrl}/#organization`;
 export const websiteId = `${siteUrl}/#website`;
@@ -18,13 +18,19 @@ export const websiteId = `${siteUrl}/#website`;
 
 /** Search phrases per course, written the way people in Mumbai actually search. Edit freely. */
 export const courseKeywords: Record<string, string[]> = {
-  "ai-ml-generative-ai": [
-    "AI course in Mumbai",
-    "AI ML course in Kandivali",
+  "generative-ai": [
     "Generative AI course Mumbai",
+    "Generative AI course in Kandivali",
+    "ChatGPT course Mumbai",
+    "prompt engineering course Kandivali West",
+    "AI course near Borivali and Malad",
+  ],
+  "ai-ml-robotics": [
+    "AI ML course in Kandivali",
+    "AI course in Mumbai",
     "machine learning course in Kandivali West",
-    "artificial intelligence classes near Borivali",
     "AI and robotics course Mumbai",
+    "artificial intelligence classes near Borivali",
   ],
   "python-with-ai": [
     "Python course in Kandivali",
@@ -37,7 +43,9 @@ export const courseKeywords: Record<string, string[]> = {
     "full stack development course in Kandivali",
     "web development course in Mumbai",
     "web designing classes in Kandivali West",
-    "MERN stack course Mumbai",
+    "React and Node.js course Mumbai",
+    "Django full stack course Mumbai",
+    "Java Spring Boot course Kandivali",
     "frontend development course near Borivali",
   ],
   "core-java": [
@@ -72,11 +80,17 @@ export const courseKeywords: Record<string, string[]> = {
     "Photoshop and Canva classes Kandivali West",
     "video editing classes near Borivali",
   ],
-  "kids-coding-and-ai": [
-    "coding classes for kids in Kandivali",
+  "graphic-design-video-editing-advanced": [
+    "advanced graphic design course Mumbai",
+    "After Effects and Premiere Pro course Kandivali",
+    "motion graphics course Mumbai",
+    "Illustrator and CorelDRAW classes Kandivali West",
+  ],
+  "kids-computer-course": [
     "kids computer course Kandivali West",
+    "computer classes for kids in Kandivali",
     "computer classes for children Mumbai",
-    "AI for kids course Mumbai",
+    "MS Office and Canva for kids Mumbai",
   ],
 };
 

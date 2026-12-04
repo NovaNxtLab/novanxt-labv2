@@ -1,4 +1,4 @@
-import { courses } from "@/lib/brand";
+import { courseHeadline, courses } from "@/lib/brand";
 import { courseDetails } from "@/lib/course-details";
 import { ogCard, ogSize } from "@/lib/og/card";
 
@@ -16,7 +16,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const d = courseDetails[c.slug];
   return ogCard({
     eyebrow: c.category,
-    title: `${c.title} Course`,
+    title: courseHeadline(c),
     sub: c.summary,
     chips: [c.duration, d?.level, "Free demo class"].filter((x): x is string => Boolean(x)),
   });

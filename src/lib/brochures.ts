@@ -1,45 +1,22 @@
-// Which PDFs a visitor gets for each brochure request. Files live in private/brochures/<id>.pdf
-// (originals: private/brochures/source). Two kinds: a 1-page course brochure, and a detailed syllabus where one exists.
-// The brochure form's choices are "general" + every course slug; one request unlocks all files listed for it.
+// One PDF per course: private/brochures/<course slug>.pdf, emailed when a visitor fills the brochure form.
+// Page 1 is the course brochure (exported from private/brochures/source/NN-<slug>.docx); where a detailed
+// syllabus exists, its pages follow in the same file. See private/brochures/README.md to rebuild one.
 
-export type BrochureFile = { id: string; label: string; kind: "Brochure" | "Detailed syllabus" | "Catalogue"; pages: number };
+import { courses } from "@/lib/brand";
 
-const f = (id: string, label: string, kind: BrochureFile["kind"], pages = 1): BrochureFile => ({ id, label, kind, pages });
+export type BrochureFile = { id: string; label: string; kind: "Brochure" | "Brochure + detailed syllabus"; pages: number };
 
-export const brochureFiles: Record<string, BrochureFile[]> = {
-  general: [f("all-courses", "All 14 courses — brochure catalogue", "Catalogue", 14)],
-  "ai-ml-generative-ai": [
-    f("ai-generative-ai", "AI + Generative AI", "Brochure"),
-    f("ai-ml-robotics", "AI / ML + Robotics", "Brochure"),
-    f("generative-ai-syllabus", "Generative AI", "Detailed syllabus", 9),
-  ],
-  "python-with-ai": [
-    f("python-programming", "Python Programming", "Brochure"),
-    f("python-syllabus", "Python Programming", "Detailed syllabus", 9),
-  ],
-  "full-stack-web-development": [
-    f("full-stack-web-development", "Full Stack Web Development", "Brochure"),
-    f("full-stack-js-ts-syllabus", "Full Stack — JavaScript / TypeScript track", "Detailed syllabus", 11),
-    f("full-stack-python-syllabus", "Full Stack — Python track", "Detailed syllabus", 11),
-  ],
-  "core-java": [f("core-java-ai", "Core Java (AI Integrated)", "Brochure")],
-  "advanced-excel-with-ai": [
-    f("advanced-excel-ai", "Advanced Excel + AI", "Brochure"),
-    f("advanced-excel-ai-syllabus", "Advanced Excel + AI", "Detailed syllabus", 6),
-  ],
-  "tally-gst-payroll": [f("tally-gst-payroll", "Tally + GST + Payroll", "Brochure")],
-  "office-automation-with-ai": [f("basic-computer-course", "Basic Computer Course", "Brochure")],
-  "graphic-design-video-editing": [
-    f("video-graphics-basics", "Video and Graphics — Basics", "Brochure"),
-    f("video-graphics-advance", "Video and Graphics — Advance", "Brochure"),
-  ],
-  "kids-coding-and-ai": [f("kids-course", "Kids Course", "Brochure")],
+/** Total pages per course PDF (brochure + syllabus). Courses not listed are a 1-page brochure only. */
+const pages: Record<string, number> = {
+  "generative-ai": 10,
+  "python-with-ai": 10,
+  "full-stack-web-development": 23, // brochure + Python track (11) + JavaScript / TypeScript track (11)
+  "advanced-excel-with-ai": 7,
 };
 
-/** Every servable file id (also the 3 brochures for courses not yet on the site: MS-CIT, Digital Marketing Basic/Advance). */
-export const allBrochureIds = new Set([
-  ...Object.values(brochureFiles).flat().map((b) => b.id),
-  "ms-cit",
-  "digital-marketing-basic",
-  "digital-marketing-advance",
-]);
+export const brochureFiles: Record<string, BrochureFile[]> = Object.fromEntries(
+  courses.map((c) => {
+    const n = pages[c.slug] ?? 1;
+    return [c.slug, [{ id: c.slug, label: c.title, kind: n > 1 ? "Brochure + detailed syllabus" : "Brochure", pages: n }]];
+  }),
+);

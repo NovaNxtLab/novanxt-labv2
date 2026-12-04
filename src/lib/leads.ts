@@ -8,7 +8,7 @@ import path from "node:path";
 import { brand, contact } from "@/lib/brand";
 import { brochureFiles, type BrochureFile } from "@/lib/brochures";
 
-/** Form choice: "general" (all-courses catalogue) or a course slug. */
+/** Form choice: a course slug (one brochure PDF per course). */
 export const isBrochureKey = (k: string) => Object.hasOwn(brochureFiles, k);
 
 // ---------- validation ----------

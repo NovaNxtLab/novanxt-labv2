@@ -1,19 +1,22 @@
 // Shared course presentation bits (icons, tints, badges, enrol message) used by the homepage grid,
 // the /courses catalogue and the /courses/[slug] detail pages. Server- and client-safe.
 import {
-  IconBrain,
   IconBrandPython,
   IconBriefcase,
-  IconCertificate,
   IconCode,
   IconCoffee,
-  IconDeviceLaptop,
+  IconFileText,
+  IconMapPin,
+  IconPhone,
   IconMoodKid,
   IconPalette,
   IconReceiptTax,
+  IconRobot,
   IconRocket,
   IconSchool,
+  IconSparkles,
   IconTable,
+  IconVideo,
   type Icon,
 } from "@tabler/icons-react";
 import { createElement } from "react";
@@ -21,7 +24,8 @@ import type { Course } from "@/lib/brand";
 import type { CourseDetails } from "@/lib/course-details";
 
 const icons: Record<string, Icon> = {
-  "ai-ml-generative-ai": IconBrain,
+  "generative-ai": IconSparkles,
+  "ai-ml-robotics": IconRobot,
   "python-with-ai": IconBrandPython,
   "full-stack-web-development": IconCode,
   "core-java": IconCoffee,
@@ -29,7 +33,8 @@ const icons: Record<string, Icon> = {
   "tally-gst-payroll": IconReceiptTax,
   "office-automation-with-ai": IconBriefcase,
   "graphic-design-video-editing": IconPalette,
-  "kids-coding-and-ai": IconMoodKid,
+  "graphic-design-video-editing-advanced": IconVideo,
+  "kids-computer-course": IconMoodKid,
 };
 export const courseIcon = (slug: string): Icon => icons[slug] ?? IconSchool;
 
@@ -43,10 +48,9 @@ export const tile: Record<Course["accent"], string> = {
 };
 
 export const badgeStyle: Record<NonNullable<CourseDetails["badge"]>, string> = {
-  Flagship: "bg-spark-200 text-spark-900",
-  "Most popular": "bg-aqua-200 text-aqua-900",
-  "Job-ready": "bg-brand-100 text-brand-800",
+  "Job-oriented": "bg-brand-100 text-brand-800",
   "For kids": "bg-spark-100 text-spark-800",
+  "Level 2": "bg-aqua-200 text-aqua-900",
 };
 
 export const enrollText = (c: Course) =>
@@ -56,9 +60,9 @@ export const demoText = (c: Course) => `Hi NovaNxt Lab, I'd like to book a free 
 
 export const includes = [
   { icon: IconRocket, label: "Free demo class" },
-  { icon: IconDeviceLaptop, label: "90% hands-on lab sessions" },
-  { icon: IconBrain, label: "AI tools in every course" },
-  { icon: IconCertificate, label: "Course-completion certificate" },
+  { icon: IconMapPin, label: "Classroom batches in Kandivali West" },
+  { icon: IconFileText, label: "Full syllabus in the brochure" },
+  { icon: IconPhone, label: "Call or WhatsApp us for fees & batches" },
 ];
 
 /** The course's icon. Rendered via createElement so the lookup isn't treated as a component created during render. */

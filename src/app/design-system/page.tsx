@@ -41,8 +41,8 @@ const typeScale = [
   { token: "display-xl", spec: "Sora 800 · clamp(3rem, 8vw, 6rem) · -0.03em · lh 0.95", cls: "font-display text-5xl md:text-7xl font-extrabold tracking-tight leading-[0.95]", sample: "Get Hired." },
   { token: "display-lg", spec: "Sora 700 · 3rem / 3.75rem · -0.02em", cls: "font-display text-4xl md:text-5xl font-bold tracking-tight", sample: "Build real AI systems" },
   { token: "h2", spec: "Sora 700 · 2.25rem · -0.02em", cls: "font-display text-3xl md:text-4xl font-bold tracking-tight", sample: "Career tracks for 2027" },
-  { token: "h3", spec: "Sora 600 · 1.5rem", cls: "font-display text-2xl font-semibold", sample: "Advanced Excel + AI" },
-  { token: "body-lg", spec: "Plus Jakarta 400 · 1.125rem · lh 1.7", cls: "text-lg leading-relaxed", sample: "90% practical labs, real projects and placement support in Kandivali West." },
+  { token: "h3", spec: "Sora 600 · 1.5rem", cls: "font-display text-2xl font-semibold", sample: "Advanced Excel" },
+  { token: "body-lg", spec: "Plus Jakarta 400 · 1.125rem · lh 1.7", cls: "text-lg leading-relaxed", sample: "Practical labs and real projects at our Kandivali West lab." },
   { token: "body", spec: "Plus Jakarta 400 · 1rem · lh 1.6", cls: "text-base", sample: "Learn accounting, GST, billing and business management with Tally Prime." },
   { token: "eyebrow", spec: "JetBrains Mono 500 · 0.75rem · UPPER · 0.25em", cls: "font-mono text-xs uppercase tracking-[0.25em] text-brand-600", sample: "// 12-week program" },
   { token: "code", spec: "JetBrains Mono 400 · 0.875rem", cls: "font-mono text-sm text-spark-700", sample: "model.fit(X_train, y_train)" },
@@ -72,7 +72,7 @@ const pages = [
   { route: "/", name: "Home (landing)", phase: "P1", note: "Conversion page — see section plan below" },
   { route: "/courses", name: "All Courses", phase: "P1", note: "Filterable catalog by track; comparison of duration/mode" },
   { route: "/courses/[slug]", name: "Course detail ×9", phase: "P1", note: "SSG per course; hero, outcomes, syllabus, projects, tools, FAQ, enquiry form" },
-  { route: "/kids", name: "Kids Coding + AI", phase: "P1", note: "Playful sub-brand (age 5–10), parent-focused copy; alias of kids course" },
+  { route: "/kids", name: "Computer Course for Kids", phase: "P1", note: "Playful sub-brand (age 5–10), parent-focused copy; alias of kids course" },
   { route: "/about", name: "About & Campus", phase: "P1", note: "Vision, trainers, classroom gallery, why NovaNxt" },
   { route: "/contact", name: "Contact & Visit", phase: "P1", note: "Map, WhatsApp, call, enquiry form, directions from Kandivali station" },
   { route: "/free-demo", name: "Book a Free Demo", phase: "P1", note: "Single-goal lead page for ads & WhatsApp campaigns" },
@@ -88,13 +88,13 @@ const landing = [
   { n: "03", s: "Tools marquee", d: "Python, TensorFlow, OpenCV, Excel, Tally Prime, React, Canva…", a: "CSS infinite marquee, pause on hover, edge mask", lib: "CSS" },
   { n: "04", s: "Stats band", d: "Students trained, courses, % practical, batch size", a: "GSAP ScrollTrigger count-up once in view", lib: "GSAP" },
   { n: "05", s: "Career tracks", d: "Course catalog with track tabs → cards", a: "Motion layout + shared pill; 3D tilt + spotlight on cards", lib: "Motion" },
-  { n: "06", s: "Why NovaNxt (bento)", d: "90% practical · AI in every course · Real projects · Small batches · Certificate · Placement help", a: "GSAP staggered reveal; mini-loops inside tiles", lib: "GSAP" },
+  { n: "06", s: "Why NovaNxt (bento)", d: "Practical classes · AI where it helps · Real projects · Free demo class", a: "GSAP staggered reveal; mini-loops inside tiles", lib: "GSAP" },
   { n: "07", s: "Learn → Build → Get Hired", d: "The signature 3-step journey", a: "GSAP pinned section, SVG path draw scrubbed to scroll, steps pop", lib: "GSAP" },
   { n: "08", s: "Flagship: AI + ML 12-week", d: "Module timeline + 3 capstones (Assistant, Business Automation, Robotics)", a: "GSAP horizontal scroll of modules (desktop), vertical stack on mobile", lib: "GSAP" },
   { n: "09", s: "Kids Adventure", d: "Levels 1–6 as a game map, parent CTA", a: "Motion spring pops + CSS float; playful ease-spring", lib: "Motion" },
   { n: "10", s: "Campus", d: "Classroom photos (img1–4) in Kandivali West", a: "GSAP parallax image stack / clip-path reveal", lib: "GSAP" },
   { n: "11", s: "Testimonials", d: "Student & parent reviews, Google rating", a: "Motion drag carousel with snap", lib: "Motion" },
-  { n: "12", s: "FAQ", d: "Fees, batches, timings, certificates, placements, demo class", a: "Motion accordion (height auto)", lib: "Motion" },
+  { n: "12", s: "FAQ", d: "Fees, batches, timings, AI courses, demo class", a: "Motion accordion (height auto)", lib: "Motion" },
   { n: "13", s: "Final CTA", d: "'Your skills. Your future. Starts here.' Book demo + WhatsApp", a: "CSS animated gradient + Motion magnetic button", lib: "CSS" },
   { n: "14", s: "Footer", d: "Address, map link, phone, email, socials, all course links (SEO)", a: "Static — no motion", lib: "—" },
 ];
@@ -104,7 +104,7 @@ const discovered = [
   { k: "Taglines", v: "Learn. Build. Get Hired. · Your skills. Your future. Starts here.", ok: true },
   { k: "Contact", v: `${contact.phone} · ${contact.email} · WhatsApp · Instagram · Facebook`, ok: true },
   { k: "Address", v: contact.address, ok: true },
-  { k: "Courses", v: `${courses.length} programs, syllabi for most; only AI & ML has a duration (12 weeks)`, ok: true },
+  { k: "Courses", v: `${courses.length} programs; modules and durations from the brochures (Kids from the old site)`, ok: true },
   { k: "Campus photos", v: "4 classroom images on the old site", ok: true },
   { k: "Fees / batches / timings", v: "Not published — needed for course pages & FAQ", ok: false },
   { k: "Stats & testimonials", v: "None published — needed for trust sections", ok: false },
@@ -115,7 +115,7 @@ const discovered = [
 const faqs = [
   { q: "Do I need prior coding experience?", a: "No. Every track starts from fundamentals and uses AI tools to speed up learning." },
   { q: "Is there a free demo class?", a: "Yes — book online or on WhatsApp and visit our Kandivali West lab." },
-  { q: "Will I get a certificate?", a: "Yes, on completion of the course and its project work." },
+  
 ];
 
 /* -------------------------------- primitives ------------------------------- */
@@ -347,7 +347,7 @@ export default function DesignSystemPage() {
         <div className="max-w-xl"><TerminalDemo /></div>
 
         <Label>Live — stats count-up (GSAP ScrollTrigger) · placeholder numbers</Label>
-        <CounterDemo stats={[{ value: 9, suffix: "+", label: "Career courses" }, { value: 90, suffix: "%", label: "Practical" }, { value: 12, suffix: "wk", label: "AI & ML program" }, { value: 100, suffix: "%", label: "AI in every track" }]} />
+        <CounterDemo stats={[{ value: 11, suffix: "", label: "Courses" }, { value: 3, suffix: "", label: "Full stack tracks" }, { value: 5, suffix: "mo", label: "AI/ML + Robotics" }, { value: 10, suffix: "", label: "Kids modules" }]} />
 
         <Label>Live — tools marquee (CSS)</Label>
         <MarqueeDemo items={["Python", "TensorFlow", "OpenCV", "ChatGPT", "Excel", "Power Query", "Tally Prime", "GST Portal", "HTML/CSS", "JavaScript", "React", "Java", "Canva", "Premiere Pro"]} />
