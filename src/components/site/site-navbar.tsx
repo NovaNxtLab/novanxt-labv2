@@ -100,9 +100,9 @@ export function SiteNavbar() {
         <nav aria-label="Main" className="hidden items-center lg:flex">
           <CoursesMenu />
           {links.map((l) => (
-            <a key={l.name} href={l.href} className="px-3 py-2 text-sm font-extrabold text-ink-900 decoration-spark-400 decoration-[3px] underline-offset-8 hover:underline">
+            <Link key={l.name} href={l.href} className="px-3 py-2 text-sm font-extrabold text-ink-900 decoration-spark-400 decoration-[3px] underline-offset-8 hover:underline">
               {l.name}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -147,9 +147,9 @@ export function SiteNavbar() {
             <ul className="mt-5 grid grid-cols-1 gap-2">
               {links.map((l) => (
                 <li key={l.name}>
-                  <a href={l.href} onClick={close} className="flex min-h-12 items-center border-2 border-ink-900 bg-white px-3 text-[15px] font-extrabold text-ink-900">
+                  <Link href={l.href} onClick={close} className="flex min-h-12 items-center border-2 border-ink-900 bg-white px-3 text-[15px] font-extrabold text-ink-900">
                     {l.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
