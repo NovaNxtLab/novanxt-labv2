@@ -6,6 +6,8 @@ const legacyPageRedirects = [
   { source: "/about.html", destination: "/about" },
   { source: "/contact.html", destination: "/contact" },
   { source: "/courses.html", destination: "/courses" },
+  // Retired course linked on the old homepage; send visitors to the course catalogue.
+  { source: "/course-digital-marketing.html", destination: "/courses" },
 ];
 
 const nextConfig: NextConfig = {
